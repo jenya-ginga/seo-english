@@ -81,7 +81,7 @@ TERMS = [
    "The share of impressions that turn into clicks.",
    "Доля показов, которые превратились в клики.",
    "The page has good impressions but a low CTR.", True),
-  ("Orphan page", "орфан пейдж",
+  ("Orphan page", "орфэн пэйдж",
    "A page that no other page of the site links to.",
    "Страница, на которую не ссылается ни одна другая страница сайта.",
    "We found many orphan pages with no internal links.", False),
@@ -93,7 +93,7 @@ TERMS = [
    "A comparison of one period with the same period a year earlier.",
    "Сравнение периода с таким же периодом год назад.",
    "Clicks fell by more than 30% year over year.", True),
-  ("Cannibalization", "каннибализэйшн",
+  ("Cannibalization", "кэнибэлизэйшн",
    "When two pages of one site compete for the same query.",
    "Каннибализация: две страницы одного сайта конкурируют за один запрос.",
    "As the site grew, some pages started to cannibalize each other.", False),
@@ -125,11 +125,11 @@ TERMS = [
    "The number of pages a search bot is willing to crawl on a site.",
    "Краулинговый бюджет: сколько страниц сайта бот готов обойти.",
    "Thousands of zero-traffic pages eat the crawl budget.", False),
-  ("Content refresh", "контент рифреш",
+  ("Content refresh", "контент рифрэш",
    "Updating an old article so it is current and complete again.",
    "Обновление старой статьи: возвращаем ей актуальность и полноту.",
    "A content refresh often brings more traffic than a new article.", True),
-  ("Parasite SEO", "пэрасайт эс-и-оу",
+  ("Parasite SEO", "пэрэсайт эс-и-оу",
    "Publishing content on strong third-party platforms to rank there.",
    "Паразитное SEO: размещение контента на сильных сторонних площадках, чтобы ранжироваться на них.",
    "Parasite SEO helps when we cannot touch the client's site.", True),
@@ -149,11 +149,11 @@ TERMS = [
    "A mention of a source inside an AI answer.",
    "Цитирование: упоминание источника внутри ответа ИИ.",
    "One article gives us a large share of AI citations.", False),
-  ("Knowledge Graph", "ноулидж граф",
+  ("Knowledge Graph", "нолидж грэф",
    "Google's database of entities and the relations between them.",
    "База сущностей Google и связей между ними.",
    "A Wikidata entry is a direct signal for the Knowledge Graph.", False),
-  ("External assets", "икстёрнл эссетс",
+  ("External assets", "икстёрнл эсэтс",
    "Pages and profiles we own or place outside the client's site.",
    "Внешние активы: страницы и профили вне сайта клиента.",
    "We track all external assets in one document.", True),
@@ -161,11 +161,11 @@ TERMS = [
    "A situation where too much depends on one asset.",
    "Концентрация риска: слишком многое зависит от одного актива.",
    "If one article holds a big share of our citations, that is risk concentration.", False),
-  ("Programmatic SEO", "програмэтик эс-и-оу",
+  ("Programmatic SEO", "прогрэмэтик эс-и-оу",
    "Creating many pages automatically from one template and a data source.",
    "Программатик SEO: автоматическое создание множества страниц по шаблону и источнику данных.",
    "Programmatic SEO needs real data on every page.", True),
-  ("Template page", "тэмплит пейдж",
+  ("Template page", "тэмплэт пэйдж",
    "A page generated from a template, such as city + service.",
    "Шаблонная страница: страница, созданная по шаблону, например город + услуга.",
    "We can launch template pages for every city.", False),
@@ -185,7 +185,7 @@ TERMS = [
    "A small group of pages released together.",
    "Партия: небольшая группа страниц, выпускаемых вместе.",
    "We send pages to indexing in batches, not all at once.", False),
-  ("Reporting period (RP)", "рипортинг пириод",
+  ("Reporting period (RP)", "рипортинг пириэд",
    "The agreed work period for which we plan tasks and hours.",
    "Отчётный период (ОП): период, на который планируем задачи и часы.",
    "We can launch ten satellites within one reporting period.", False),
@@ -214,12 +214,263 @@ sec_terms = section(
 )
 
 
+
+# ================================================================ PART 1b · how to read hard words and numbers
+HARD_WORDS = [
+  ("Ahrefs", "эйрефс", "«h» не слышно: A-hrefs читается как «эй-рефс»."),
+  ("Quora", "квора", "«qu» = «кв», слитно, без «у»."),
+  ("Reddit", "рэдит", "Ударение на первый слог."),
+  ("Substack", "сабстэк", "Обе «s» читаются: «саб-стэк»."),
+  ("Medium", "мидиэм", "Не «медиум»: первый слог долгий «ми»."),
+  ("Crunchbase", "кранчбэйс", "«ch» = «ч», «base» = «бэйс»."),
+  ("Wikipedia", "уикипидиэ", "«w» = «у», не «в»."),
+  ("Wikidata", "уикидэйта", "«w» = «у»; «data» = «дэйта»."),
+  ("Trustpilot", "траст-пайлот", "«pilot» = «пайлот», как «пилот» по-английски."),
+  ("Clutch", "клач", "Гласная короткая: «клач», не «клатч»."),
+  ("Perplexity", "пёрплэксити", "Ударение на «плэкс»."),
+  ("Netlify", "нэтлифай", "Ударение на первый слог «нэт»; конец «фай»."),
+  ("Cloudflare", "клаудфлэр", "«cloud» = «клауд»; «flare» = «флэр»."),
+  ("Vercel", "вёрсэл", "«er» = «ёр», как в «work»."),
+  ("GitHub", "гитхаб", "«h» слышна: «гит-хаб»."),
+  ("Gemini", "джэминай", "Не «джемини»: конец «най»."),
+  ("SERP", "сёрп", "Одним словом, не по буквам."),
+  ("Search Console", "сёрч консоул", "«ch» = «ч»; «console» = «консоул»."),
+  ("Schema", "скима", "«ch» = «к»; ударение на «ски»."),
+  ("Wordstat", "вордстат", "Так говорят в команде; по-английски «уорд-стэт»."),
+  ("Cannibalization", "кэнибэлизэйшн", "Ударение на «зэй»."),
+  ("Aggregator", "эгригэйтер", "Ударение на первый слог; конец «-гэйтер»."),
+  ("Orphan", "орфэн", "«ph» = «ф»."),
+  ("Indexation", "индексэйшн", "Ударение на «сэй»."),
+  ("Headless", "хэдлис", "Как «head» + «less»."),
+  ("Dofollow", "доуфолоу", "«do» = «доу», не «ду»."),
+  ("Queries", "квириз", "«qu» = «кв»; конец «-из»."),
+  ("Authority", "эфорити", "Начало с «th»: язык между зубами, у нас «ф»."),
+  ("Niche", "ниш", "Допустимо и «нич»; в SEO чаще «ниш»."),
+]
+th_row = ("th-слова", "гроуф, фин, манф, фаузэнд, фёрти, фри, фру",
+          "growth, thin, month, thousand, thirty, three, through: язык между зубами; в нашей записи это «ф».")
+
+NUMBERS = [
+  ("8–30", "eight to thirty", "эйт ту фёрти"),
+  ("30%", "thirty percent", "фёрти пёрсэнт"),
+  ("30–50%", "thirty to fifty percent", "фёрти ту фифти пёрсэнт"),
+  ("2–6 weeks", "two to six weeks", "ту ту сикс уикс"),
+  ("4–6 weeks", "four to six weeks", "фор ту сикс уикс"),
+  ("2.7", "two point seven", "ту пойнт сэвен"),
+  ("33", "thirty-three", "фёрти-фри"),
+  ("162", "one hundred sixty-two", "уан хандрэд сиксти-ту"),
+  ("188", "one hundred eighty-eight", "уан хандрэд эйти-эйт"),
+  ("10,000", "ten thousand", "тэн фаузэнд"),
+  ("500 × 20", "five hundred times twenty", "файв хандрэд таймз твэнти"),
+  ("100+", "a hundred plus", "э хандрэд плас"),
+  ("20–50", "twenty to fifty", "твэнти ту фифти"),
+  ("DR 60+", "D-R sixty plus", "ди-ар сиксти плас"),
+  ("2026", "twenty twenty-six", "твэнти твэнти-сикс"),
+  ("/city-service/", "slash city dash service slash", "слэш сити дэш сёрвис слэш"),
+]
+
+hw_rows = "".join(
+    f'<tr><td class="strong-cell">{e(w)}</td><td>{e(p_)}</td><td style="font-size:14px; line-height:1.5;">{e(tip)}</td></tr>'
+    for w, p_, tip in HARD_WORDS + [th_row])
+hw_table = ('<div class="table-scroll"><table><thead><tr><th>Word</th><th>Как читать</th><th>На что смотреть</th></tr></thead>'
+            f'<tbody>{hw_rows}</tbody></table></div>')
+num_rows = "".join(
+    f'<tr><td>{e(a)}</td><td style="font-family:var(--serif-body); font-weight:600;">{e(b)}</td><td>{e(c)}</td></tr>'
+    for a, b, c in NUMBERS)
+num_table = ('<div class="table-scroll"><table><thead><tr><th>Написано</th><th>Say it</th><th>Как читать</th></tr></thead>'
+             f'<tbody>{num_rows}</tbody></table></div>')
+
+sec_reading = section(
+    "reading", "Часть 1б · Как читать трудные слова и цифры",
+    "бренды, термины и числа из урока: прочитайте вслух по колонке «Как читать» (10 мин)",
+    '<h3 style="margin-top:6px;">Слова и бренды</h3>' + hw_table
+    + '<p class="note">Запись русскими буквами приблизительная: она помогает поймать ударение и звуки, но не заменяет прослушивание. '
+      '«th» мы записываем как «ф» (three = «фри»), безударное «-er» как «ер».</p>'
+    + '<h3 style="margin-top:28px;">Цифры и диапазоны</h3>' + num_table
+    + '<p class="note">Диапазон через тире читаем «to»: 8–30 = eight to thirty. «+» читаем «plus». Запятую в 10,000 не произносим. '
+      'Год читаем парами: 2026 = twenty twenty-six.</p>',
+)
+
+
+# ================================================================ PART 1c · how to say it differently
+def syn_item(num, title, sub, alts, example=None, note=None):
+    body = pairs_list([(w, f"{ru_} ({tone})") for w, ru_, tone in alts])
+    if note:
+        body += f'<p class="note" style="margin-top:12px;">{e(note)}</p>'
+    if example:
+        body += say_block(example[0], example[1], label="пример")
+    return dict(title=f"{num}. {title}", sub=sub, body=body)
+
+SYN = [
+  syn_item(1, "stalled: трафик перестал расти", "от мягкого к жёсткому", [
+      ("plateaued", "вышел на плато", "мягко, для клиента"),
+      ("flat", "ровный, без динамики", "нейтрально, язык данных"),
+      ("growth has slowed", "рост замедлился", "мягко, рост ещё есть"),
+      ("not growing", "не растёт", "нейтрально"),
+      ("stuck", "застрял", "разговорно, внутри команды"),
+      ("stagnant", "стагнирует", "жёстко, клиенту лучше не говорить"),
+      ("flatlined", "лежит ровной линией", "жёстко, динамики нет совсем"),
+    ],
+    example=("Traffic has plateaued over the last three months, so we are looking for the next growth point.",
+             "Трафик вышел на плато за последние три месяца, поэтому мы ищем следующую точку роста."),
+    note="Не путайте: underperforming значит «работает хуже ожиданий» (про план), а declining или dropping значит «падает». У stalled падения нет."),
+  syn_item(2, "quick win: быстрая победа", "что взять первым", [
+      ("low-hanging fruit", "то, что проще всего взять", "нейтрально, привычно в SEO"),
+      ("easy fix", "простая правка", "нейтрально"),
+      ("early win", "ранний результат", "мягко, для клиента"),
+      ("quick fix", "быстрая правка", "осторожно: может звучать как временная заплатка"),
+    ],
+    example=("We start with the low-hanging fruit: titles, redirects and pages at positions 8 to 30.",
+             "Начинаем с самого простого: заголовки, редиректы и страницы на позициях 8–30.")),
+  syn_item(3, "fell / dropped: клики упали", "лесенка силы", [
+      ("dipped", "слегка просел", "мягко, небольшое и временное"),
+      ("went down / decreased", "снизился", "нейтрально"),
+      ("dropped / declined / fell", "упал", "нейтрально, основной выбор"),
+      ("lost (clicks)", "потеряли клики", "нейтрально, про потери"),
+      ("fell sharply / plunged", "резко упал", "сильно, только если это так"),
+      ("tanked", "рухнул", "разговорно, не для клиента"),
+    ],
+    example=("Clicks declined by more than 30% year over year, and we are checking which queries lost them.",
+             "Клики снизились больше чем на 30% год к году, и мы проверяем, по каким запросам они потеряны.")),
+  syn_item(4, "outdated content: устаревший контент", "про возраст статьи", [
+      ("out of date", "устарел", "нейтрально, основной выбор"),
+      ("stale", "залежался, давно не обновлялся", "язык SEO: stale content"),
+      ("dated", "выглядит устаревшим", "про подачу и факты"),
+      ("no longer relevant", "потерял актуальность", "мягко, про запросы"),
+    ],
+    example=("About a third of the articles are out of date and no longer match what people search for.",
+             "Около трети статей устарели и уже не соответствуют тому, что ищут люди.")),
+  syn_item(5, "refresh: обновить статью", "от лёгкой правки к переписыванию", [
+      ("update", "обновить", "нейтрально"),
+      ("refresh", "освежить", "термин SEO"),
+      ("revise", "пересмотреть, внести правки", "нейтрально"),
+      ("re-optimize", "переоптимизировать под запросы", "технично"),
+      ("rework", "переработать", "глубже"),
+      ("rewrite", "переписать", "самое глубокое"),
+    ],
+    example=("We will refresh the article first, and rewrite it only if the update is not enough.",
+             "Сначала обновим статью, а переписывать будем, только если обновления не хватит.")),
+  syn_item(6, "blocked from indexing: не в индексе", "причина разная, слова разные", [
+      ("not indexed", "не проиндексированы", "нейтрально, причину не называем"),
+      ("excluded from the index", "исключены из индекса", "нейтрально"),
+      ("noindexed", "закрыты тегом noindex", "конкретная причина"),
+      ("blocked from crawling", "закрыты от обхода (robots.txt)", "это другое: обход, а не индексация"),
+    ],
+    example=("Some pages are not indexed. We are checking whether they are noindexed or blocked from crawling.",
+             "Часть страниц не проиндексирована. Проверяем, закрыты ли они тегом noindex или от обхода.")),
+  syn_item(7, "cannibalize: страницы мешают друг другу", "как объяснить клиенту", [
+      ("compete with each other", "конкурируют друг с другом", "просто, для клиента"),
+      ("target the same query", "нацелены на один запрос", "точно"),
+      ("overlap", "пересекаются", "мягко"),
+      ("keyword cannibalization", "каннибализация запросов", "термин для коллег"),
+    ],
+    example=("Two of your pages target the same query, so they compete with each other in the results.",
+             "Две ваши страницы нацелены на один запрос, поэтому конкурируют друг с другом в выдаче.")),
+  syn_item(8, "we check: мы проверяем", "семь глаголов вместо одного", [
+      ("review", "просматриваем", "нейтрально"),
+      ("audit", "проверяем системно", "полный разбор"),
+      ("verify", "подтверждаем, перепроверяем", "после изменений"),
+      ("look into", "разбираемся", "когда причина неизвестна"),
+      ("inspect", "изучаем детали", "точечно"),
+      ("monitor", "следим", "постоянно, в динамике"),
+    ],
+    example=("We will look into the drop first, and then verify the fix in Search Console.",
+             "Сначала разберёмся с падением, а потом подтвердим исправление в Search Console.")),
+  syn_item(9, "growth point: точка роста", "как назвать для клиента", [
+      ("growth opportunity", "возможность роста", "мягко, для клиента"),
+      ("opportunity", "возможность", "коротко"),
+      ("growth lever", "рычаг роста", "деловой стиль"),
+      ("upside", "потенциал роста", "когда речь о размере эффекта"),
+    ],
+    example=("We found three growth opportunities that do not need any changes on your side.",
+             "Мы нашли три возможности роста, которые не требуют изменений с вашей стороны.")),
+  syn_item(10, "on hold: задача стоит", "причина и тон", [
+      ("on hold", "на паузе", "нейтрально"),
+      ("blocked", "заблокирована (кем или чем)", "когда назвали причину"),
+      ("pending", "ожидает", "ждёт решения или доступа"),
+      ("waiting on", "ждём кого-то", "waiting on your developer"),
+      ("delayed", "задерживается", "нейтрально"),
+      ("slipped", "сдвинулась по срокам", "мягко, разговорно"),
+    ],
+    example=("The schema rollout is blocked until your developer implements the changes.",
+             "Внедрение разметки заблокировано, пока ваш разработчик не внесёт изменения.")),
+  syn_item(11, "risk concentration: всё держится на одном", "как сказать о риске", [
+      ("dependency on one asset", "зависимость от одного актива", "нейтрально"),
+      ("over-reliance on one platform", "чрезмерная опора на одну площадку", "мягко"),
+      ("single point of failure", "единая точка отказа", "жёстко, технично"),
+      ("all our eggs in one basket", "все яйца в одной корзине", "идиома, разговорно"),
+    ],
+    example=("Right now too much depends on one article, so we want to spread the risk across several platforms.",
+             "Сейчас слишком многое зависит от одной статьи, поэтому хотим распределить риск по нескольким площадкам.")),
+  syn_item(12, "we expect: ожидания без обещаний", "лесенка уверенности", [
+      ("this could help", "это может помочь", "осторожно"),
+      ("this should help", "это должно помочь", "обычный выбор"),
+      ("we expect", "мы ожидаем", "уверенно, но без гарантии"),
+      ("we anticipate", "мы прогнозируем", "формально"),
+      ("we aim for", "мы нацелены на", "про цель, не про результат"),
+      ("we can't guarantee", "гарантировать не можем", "прямо назвать границу"),
+    ],
+    example=("We expect the first results within two to six weeks, but we can't guarantee a specific position.",
+             "Первые результаты ожидаем в течение 2–6 недель, но гарантировать конкретную позицию не можем."),
+    note="Избегайте: will definitely, guaranteed, 100%. Это обещания, которые нельзя дать."),
+  syn_item(13, "mature site: зрелый сайт", "возраст проекта", [
+      ("established", "давно работающий, устоявшийся", "нейтрально, для клиента"),
+      ("mature", "зрелый", "термин SEO"),
+      ("long-standing", "давний", "про историю"),
+      ("older / aging", "стареющий", "осторожно: звучит негативно"),
+    ],
+    example=("For an established site like yours, refreshing old articles is the biggest opportunity.",
+             "Для давно работающего сайта, как ваш, самая большая возможность — обновление старых статей.")),
+  syn_item(14, "template pages: шаблонные страницы", "как не напугать клиента", [
+      ("pages built from a template", "страницы по шаблону", "нейтрально, для клиента"),
+      ("programmatic pages", "программатик-страницы", "термин SEO"),
+      ("scaled pages", "масштабируемые страницы", "осторожно: рядом с «scaled content abuse»"),
+      ("auto-generated pages", "автогенерируемые страницы", "лучше избегать: звучит как спам"),
+    ],
+    note="Scaled content abuse — термин из политик Google про массовый контент без пользы. Поэтому клиенту говорим про «pages built from a template with real data».",
+    example=("These are pages built from a template, and each one has its own real data.",
+             "Это страницы по шаблону, и на каждой есть свои реальные данные.")),
+  syn_item(15, "parasite SEO и satellites: слова для клиента", "что сказать вместо жаргона", [
+      ("publishing on third-party platforms", "публикации на сторонних площадках", "вместо parasite SEO"),
+      ("off-site publications", "внешние публикации", "нейтрально"),
+      ("supporting sites", "вспомогательные сайты", "вместо satellites"),
+      ("standalone sites", "отдельные сайты", "нейтрально, про технику"),
+    ],
+    example=("While the changes on your site are on hold, we can publish on third-party platforms and launch supporting sites.",
+             "Пока правки на вашем сайте стоят, мы можем публиковаться на сторонних площадках и запускать вспомогательные сайты.")),
+]
+
+DRILL = [
+  ("Traffic has stalled.", "plateaued, flat, growth has slowed", "Traffic has plateaued over the last three months."),
+  ("Clicks fell sharply after the update.", "dropped, declined, went down", "Clicks declined after the update, and we are checking why."),
+  ("These articles are old.", "out of date, stale, no longer relevant", "These articles are out of date and need a refresh."),
+  ("Your pages cannibalize each other.", "compete with each other, target the same query", "Two pages target the same query, so they compete with each other."),
+  ("We'll do the easy things first.", "low-hanging fruit, early wins, easy fixes", "We start with the low-hanging fruit."),
+  ("We'll use parasite SEO.", "publishing on third-party platforms", "We'll publish on third-party platforms while your site is on hold."),
+]
+drill_items = "".join(
+    f'<li style="display:block;"><span class="en">{q(a)}</span> '
+    f'<span class="ru">— скажите по-другому.</span>'
+    f'<details class="ans" style="display:block; margin-top:6px;"><summary>варианты</summary>'
+    f'<div class="en" style="margin-top:6px;">{e(b)}</div>'
+    f'<div class="en" style="margin-top:4px;">{q(c)}</div></details></li>'
+    for a, b, c in DRILL)
+
+sec_syn = section(
+    "synonyms", "Часть 1в · Как сказать иначе",
+    "15 слов и оборотов из урока: варианты, оттенок тона и пример (15 мин)",
+    '<p class="idea">Одно и то же можно сказать мягче или жёстче. Для клиента берите нейтральные и мягкие варианты, жёсткие оставьте для внутренних разговоров. Читайте вслух: слово, затем пример.</p>'
+    + accordion(SYN, single=True, first_open=True)
+    + '<h3 style="margin-top:28px;">Заменить слово: тренировка вслух</h3>'
+    + f'<ul class="phrase-list">{drill_items}</ul>',
+)
+
 # ================================================================ PART 2 · growth points by stage
 stage1 = x_item(1, "First year (0–12 months)", "убрать всё, что мешает попасть в поиск",
     goal=("In the first year, the main goal is to remove everything that keeps the site out of search and to get the first results within two to six weeks.",
           "В первый год главная задача — убрать всё, что мешает сайту попасть в поиск, и получить первые результаты за 2–6 недель."),
     pairs=[
-      ("Technical errors: pages closed from indexing, wrong redirects, rendering problems.",
+      ("Technical errors: pages blocked from indexing, wrong redirects, rendering problems.",
        "Технические ошибки: страницы, закрытые от индексации, неправильные редиректы, проблемы с рендерингом."),
       ("Missing or duplicate Title and H1. We fix them by template across the whole site.",
        "Отсутствующие или дублирующиеся Title и H1. Исправляем шаблонно по всему сайту."),
@@ -255,7 +506,7 @@ stage2 = x_item(2, "Second year (1–2 years)", "технические зада
          "На втором году смотрим, что потеряли и что появилось нового. Сравниваем периоды в Search Console, проверяем новых конкурентов в Ahrefs и смотрим, не каннибализируют ли друг друга наши страницы."))
 
 stage3 = x_item(3, "Third year (2–3 years)", "сайт вырос, накопились проблемы",
-    goal=("The site has grown and the structure is more complex. Accumulated problems appear.",
+    goal=("The site has grown and the structure is more complex. Accumulated problems start to appear.",
           "Сайт вырос, структура усложнилась. Появляются накопленные проблемы."),
     pairs=[
       ("Link profile: sites that linked to us two or more years ago may have degraded. We check Lost Backlinks in Ahrefs for the last 12 months.",
@@ -268,8 +519,8 @@ stage3 = x_item(3, "Third year (2–3 years)", "сайт вырос, накоп�
        "Платформы-агрегаторы: Wikipedia, Reddit и крупные каталоги ниши занимают наши запросы. Лучше быть там, чем бороться с ними."),
       ("Second-level technical problems: long redirect chains and bloated sitemaps.",
        "Технические проблемы второго уровня: длинные цепочки редиректов и раздутые карты сайта."),
-      ("Off-site: a network of satellites, to run experiments without risk for the main domain.",
-       "Внешка: сеть сателлитов, чтобы ставить эксперименты без риска для основного домена."),
+      ("Off-site: a network of satellites, to run experiments without risk to the main domain.",
+       "Внешнее продвижение (внешка): сеть сателлитов, чтобы ставить эксперименты без риска для основного домена."),
     ],
     say=("By year three, problems have piled up. We check lost backlinks, rebuild the topic map, and measure AI visibility separately, because being in the Google top does not mean being mentioned in ChatGPT.",
          "К третьему году накопились проблемы. Проверяем потерянные ссылки, заново строим карту тем и отдельно измеряем AI-видимость: быть в топе Google не значит быть упомянутым в ChatGPT."))
@@ -321,7 +572,7 @@ assert 500 * 20 == 10000
 
 # ================================================================ PART 3 · working without access to the client's site
 n1 = x_item(1, "When we use it", "клиент не внедряет, нет доступа, разработчик занят",
-    goal=("We use this approach when the client has not implemented our tasks for more than four to six weeks, we have no CMS access, or the developer is unavailable or overloaded.",
+    goal=("We use this approach when the client has not implemented our tasks for four to six weeks or more, we have no CMS access, or the developer is unavailable or overloaded.",
           "Применяем, когда клиент не внедряет ТЗ больше 4–6 недель, нет доступа к CMS, разработчик недоступен или перегружен."),
     pairs=[
       ("The principle: we move the point of impact from the client's site to the external environment. We get a result without a single change on the site.",
@@ -335,7 +586,7 @@ n1 = x_item(1, "When we use it", "клиент не внедряет, нет д�
          "Раз правки на вашем сайте стоят, предлагаем перенести работу вне сайта. Результат будет без разработки, но каждый внешний актив мы будем мониторить как страницу вашего сайта."))
 
 n2 = x_item(2, "Parasite SEO", "контент на сильных сторонних площадках",
-    goal=("We publish content on authoritative platforms that already rank or get indexed quickly. We don't need the client's site: we take the search results with third-party resources.",
+    goal=("We publish content on authoritative platforms that already rank or get indexed quickly. We don't need the client's site: we occupy the search results through third-party resources.",
           "Размещаем контент на авторитетных площадках, которые уже ранжируются или быстро индексируются. Сайт клиента не нужен: занимаем выдачу сторонними ресурсами."),
     pairs=[
       ("Platforms by priority: Medium, Substack and LinkedIn Articles for fast indexation and a good DR; Reddit for informational queries, which AI crawlers can also see; Quora for long-tail queries; YouTube; niche directories and aggregators such as Clutch, G2 and Trustpilot.",
@@ -359,8 +610,8 @@ n2 = x_item(2, "Parasite SEO", "контент на сильных сторон�
          "Паразитное SEO может дать результат через 2–4 недели. Но мы берём только площадки, где подтвердили, что такой формат ранжируется в вашей нише: сам по себе высокий DR ничего не говорит."))
 
 n3 = x_item(3, "Risk: one asset, many citations", "концентрация риска на практике",
-    goal=("One practical case showed how fragile this can be.",
-          "Один практический случай показал, насколько это хрупко."),
+    goal=("Here is a case from practice.",
+          "Пример из практики."),
     pairs=[
       ("The drop of one key parasite article coincided with almost a twofold fall in direct brand citations in Yandex Alice, and a noticeable fall in citations in Google AI Overview. It happened within a month, with no changes on the client's site.",
        "Падение одной ключевой паразитной статьи совпало с почти двукратным падением прямых цитирований бренда в Яндекс Алисе и заметным падением цитирований в Google AI Overview. Это произошло за месяц без изменений на сайте клиента."),
@@ -441,7 +692,7 @@ matrix_tbl = en_ru_table(
        ("External publications and profiles on a platform with a confirmed pattern in this geo", "Внешние публикации и профили на площадке с подтверждённым паттерном в этом гео"),
        ("4–8 weeks", "4–8 недель"),
        ("In a new market, classic parasite SEO may find no pattern at all. Then a working channel can be, for example, LinkedIn Pulse, based on a local example of the format.",
-        "На новом рынке классическая паразитка может вообще не найти паттерна. Тогда рабочим каналом может стать, например, LinkedIn Pulse по найденному локальному примеру формата.")),
+        "На новом рынке классическое паразитное SEO может вообще не найти паттерна. Тогда рабочим каналом может стать, например, LinkedIn Pulse по найденному локальному примеру формата.")),
       (("A long-term block, an important cluster", "Долгосрочный блок, важный кластер"),
        ("Satellite", "Сателлит"), ("2–3 months to results in positions", "2–3 месяца до результата в позициях"),
        ("The network itself can be launched faster, within one period. Choosing domains and keys is the hardest stage, and we can't save on it.",
@@ -470,7 +721,7 @@ n8 = x_item(8, "Documenting external work", "один документ «Externa
          "Мы ведём единый лист External Assets: каждый URL, его DR и статус индексации. Если какой-то актив несёт слишком большую долю цитирований, мы сообщаем об этом до того, как это станет проблемой в отчёте."))
 
 sec_noaccess = section(
-    "no-access", "Часть 3 · Working Without Access to the Client's Site",
+    "no-access", "Часть 3 · Working Without Access to the Client&rsquo;s Site",
     "что делать, когда сайт клиента недоступен: инструменты, риски и фразы (25 мин)",
     accordion([n1, n2, n3, n4, n5, n6, n7, n8], single=True, first_open=True),
 )
@@ -482,13 +733,13 @@ p1 = x_item(1, "What it is", "тысячи страниц по одному ша
     pairs=[
       ("The main trap: if all the pages are the same, Google will remove them from the index. Every page must have a unique block of real data.",
        "Главная ловушка: если все страницы одинаковые, Google удалит их из индекса. На каждой странице должен быть уникальный блок реальных данных."),
-      ("The key moment is finding a data source, teaching the AI to mark the data up correctly, and building a template that presents the processed data better than competitors did.",
+      ("The key moment is finding a data source, training the AI to mark up the data correctly, and building a template that presents the processed data better than competitors did.",
        "Ключевой момент — найти источник данных, обучить ИИ корректно размечать их и сделать шаблон, который показывает обработанные данные лучше, чем у конкурентов."),
       ("We always start from usefulness for the audience and the pain we close.",
        "Всегда отталкиваемся от пользы для аудитории и боли, которую закрываем."),
     ],
-    say=("Programmatic SEO is not about making many copies. It is about taking real data and presenting it in a template better than competitors do. If the pages are identical, Google will drop them.",
-         "Программатик SEO — это не про множество копий. Это про то, чтобы взять реальные данные и показать их в шаблоне лучше, чем конкуренты. Если страницы одинаковые, Google их удалит."))
+    say=("Programmatic SEO means taking real data and presenting it in a template better than competitors do. Copies of one page do not work: Google will drop them.",
+         "Программатик SEO — это реальные данные в шаблоне, поданные лучше, чем у конкурентов. Копии одной страницы не работают: Google их удалит."))
 
 when_tbl = en_ru_table(
     ["Question", "The answer we need"],
@@ -577,8 +828,8 @@ p6 = x_item(6, "Rollout and links", "как выпускать и что с сс
       ("We tested pouring link weight onto the target URLs through hub pages. In theory it should work, but in practice it didn't.",
        "Мы тестировали наливать ссылочный вес на целевые URL массово через хабовые страницы. По идее должно сработать, но на практике не получилось."),
     ],
-    say=("We would not launch everything at once. We release one sub-niche in a small batch, check that it gets indexed, and only then move on. One more honest note: link support is hard at this scale, and hub pages did not work in our tests.",
-         "Мы бы не запускали всё сразу. Выпускаем одну субнишу небольшой партией, проверяем, что она индексируется, и только потом идём дальше. И честное замечание: ссылочную поддержку на таком масштабе обеспечить трудно, а хабовые страницы в наших тестах не сработали."))
+    say=("We would not launch everything at once. We release one sub-niche in a small batch, check that it gets indexed, and only then move on. One more note: link support is hard at this scale, and hub pages did not work in our tests.",
+         "Мы бы не запускали всё сразу. Выпускаем одну субнишу небольшой партией, проверяем, что она индексируется, и только потом идём дальше. И ещё одно замечание: ссылочную поддержку на таком масштабе обеспечить трудно, а хабовые страницы в наших тестах не сработали."))
 
 sec_prog = section(
     "programmatic", "Часть 4 · Programmatic SEO",
@@ -667,7 +918,7 @@ QA_PROG = [
     "I want a page for every city and service, about 10,000 pages. Can we publish them all next week?",
     "Я хочу страницу под каждый город и услугу, около 10 000 страниц. Опубликуем всё на следующей неделе?",
     "I would not publish them all at once. First we check that there is real demand, that we have unique data for every page, and that your CMS supports template pages. Then we build 20 to 50 pages as an MVP, release small batches within one sub-niche, and watch indexation before we move to the next one.",
-    "Я бы не публиковала всё сразу. Сначала проверим, что есть реальный спрос, что у нас есть уникальные данные под каждую страницу и что ваша CMS поддерживает шаблонные страницы. Затем сделаем 20–50 страниц как MVP, выпустим небольшими партиями в рамках одной субниши и посмотрим на индексацию, прежде чем двигаться дальше."),
+    "Публиковать всё сразу не стоит. Сначала проверим, что есть реальный спрос, что у нас есть уникальные данные под каждую страницу и что ваша CMS поддерживает шаблонные страницы. Затем сделаем 20–50 страниц как MVP, выпустим небольшими партиями в рамках одной субниши и посмотрим на индексацию, прежде чем двигаться дальше."),
   qa_item(14, "ноль объёма в Ahrefs",
     "Ahrefs shows almost no volume for this pattern. Does that mean there is no demand?",
     "Ahrefs показывает почти нулевой объём по этому паттерну. Значит ли это, что спроса нет?",
@@ -682,7 +933,7 @@ QA_PROG = [
     "Can we use this approach for a medical website?",
     "Можно ли применить этот подход для медицинского сайта?",
     "I would be very careful. Google checks medical pages strictly, and without a serious expert layer, programmatic SEO in this niche is dangerous. If we do it, it must be built on trusted data and reviewed by medical experts.",
-    "Я была бы очень осторожна. Google жёстко проверяет медицинские страницы, и без серьёзного экспертного слоя программатик в этой нише опасен. Если делать, то на надёжных данных и с проверкой врачами-экспертами."),
+    "Здесь нужна большая осторожность. Google жёстко проверяет медицинские страницы, и без серьёзного экспертного слоя программатик в этой нише опасен. Если делать, то на надёжных данных и с проверкой врачами-экспертами."),
 ]
 
 QA_INTRO = '''
@@ -744,7 +995,7 @@ td{line-height:1.55;}
 h3{margin-bottom:10px;}
 </style>"""
 
-body = LESSON_CSS + "\n" + "\n".join([sec_terms, sec_stages, sec_noaccess, sec_prog, sec_qa, sec_avoid, sec_check])
+body = LESSON_CSS + "\n" + "\n".join([sec_terms, sec_reading, sec_syn, sec_stages, sec_noaccess, sec_prog, sec_qa, sec_avoid, sec_check])
 
 html = page(
     title="Урок 18 — Точки роста на нерастущих проектах",
@@ -753,7 +1004,7 @@ html = page(
     eyebrow="Урок 18 из курса «Global English для SEO»",
     h1="Точки роста на нерастущих проектах",
     lede="Проходим наш мануал по-английски и тренируемся отвечать на вопросы клиента по теме: что проверять на каждом этапе жизни сайта, что делать, когда нет доступа к сайту клиента, и когда подходит программатик SEO. Урок устный: читаем, пересказываем и отвечаем вслух.",
-    navlinks=[("#terms", "Термины"), ("#stages", "Этапы"), ("#no-access", "Без доступа"), ("#programmatic", "Программатик"),
+    navlinks=[("#terms", "Термины"), ("#reading", "Как читать"), ("#synonyms", "Как сказать иначе"), ("#stages", "Этапы"), ("#no-access", "Без доступа"), ("#programmatic", "Программатик"),
               ("#client-questions", "Вопросы клиента"), ("#checklist", "Задание")],
     body=body,
     prev_href="/lessons/17/", prev_label="← Урок 17: Разбор отчёта",
