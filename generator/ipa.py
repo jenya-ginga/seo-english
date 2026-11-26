@@ -74,6 +74,7 @@ OVERRIDES = {
 OVERRIDES["robots.txt"] = "ˈroʊbɑːts dɑːt ˌtiː ɛks ˈtiː"
 OVERRIDES["referrer"] = "rɪˈfɜːrər"
 OVERRIDES["10"] = "tɛn"; OVERRIDES["100"] = "wʌn ˈhʌndrəd"; OVERRIDES["30"] = "ˈθɜːrti"; OVERRIDES["20"] = "ˈtwɛnti"
+OVERRIDES["aggregator"] = "ˈæɡrɪɡeɪtər"
 
 
 def spell(word):

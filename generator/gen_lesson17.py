@@ -546,7 +546,7 @@ html = page(
     navlinks=[("#terms", "Термины"), ("#numbers", "Цифры"), ("#walkthrough", "Разбор"), ("#qa", "Вопросы"), ("#practice", "Практика")],
     body=body,
     prev_href="/lessons/16/", prev_label="← Урок 16: Follow-up и задержки",
-    next_href="/", next_label="Все уроки →",
+    next_href="/lessons/18/", next_label="Урок 18: Точки роста →",
 )
 out = os.path.join(REPO, "lessons", "17", "index.html")
 os.makedirs(os.path.dirname(out), exist_ok=True)

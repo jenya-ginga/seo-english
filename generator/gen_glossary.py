@@ -15,7 +15,7 @@ from build import page
 import ipa
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LESSON_COUNT = 17
+LESSON_COUNT = 18
 
 
 def read_lesson(n):
@@ -172,7 +172,14 @@ _extra, _dups = [], []
 for _t in load_extra_terms():
     k = _key(_t["term"])
     if k in _seen:
-        _dups.append(_t["term"]); continue
+        _dups.append(_t["term"])
+        # keep the short Russian translation from the extra list when the lesson row has none
+        for _g in glossary:
+            if _key(_g["term"]) == k:
+                if not _g["ru"] and _t["ru"]:
+                    _g["ru"] = _t["ru"]
+                break
+        continue
     _seen.add(k); _extra.append(_t)
 if _dups:
     print("extra terms skipped as duplicates:", _dups)
