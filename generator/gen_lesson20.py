@@ -32,6 +32,14 @@ def pairs_list(pairs):
     return f'<ul class="phrase-list">{items}</ul>'
 
 
+def seocell(pairs):
+    """SEO example column: English sentence and its Russian translation under it"""
+    return "".join(
+        f'<span class="en" style="display:block; font-size:15px !important;">{e(en)}</span>'
+        f'<span class="ru-sub" style="display:block; font-size:12.5px; margin-bottom:8px;">{e(ru)}</span>'
+        for en, ru in pairs)
+
+
 def hl(word, prefix):
     """word with its prefix highlighted"""
     pre = prefix.rstrip("-")
@@ -63,58 +71,34 @@ SEO_BY_PREFIX = {
 }
 
 # ================================================================ Part 1 · cheat sheet
+SHEET_SEO = {'re-': ('We set a redirect from the old URL to the new one.', 'Мы настроили редирект со старого адреса на новый.'), 'un-': ('We found several unlinked mentions of the brand.', 'Мы нашли несколько упоминаний бренда без ссылки.'), 'dis-': ('We disavow only links that we cannot remove.', 'Мы отклоняем только те ссылки, которые не можем удалить.'), 'over-': ('Over-optimization of anchors can look manipulative.', 'Чрезмерная оптимизация анкоров может выглядеть манипулятивно.'), 'under-': ("These pages underperform compared with competitors' pages.", 'Эти страницы показывают результат хуже, чем страницы конкурентов.'), 'pre-': ('We preload the main font to speed up rendering.', 'Мы заранее загружаем основной шрифт, чтобы ускорить отрисовку.'), 'mis-': ('A misconfiguration in robots.txt can block the whole site.', 'Неверная настройка robots.txt может закрыть весь сайт.'), 'out-': ("Our page outranks the competitor's page for this query.", 'Наша страница ранжируется выше страницы конкурента по этому запросу.'), 'de-': ('Google deindexed the duplicate pages.', 'Google убрал дубли страниц из индекса.'), 'inter-': ('Interlinking helps bots find new pages.', 'Внутренняя перелинковка помогает ботам находить новые страницы.'), 'co-': ('Co-citation can show that two brands are related.', 'Совместное цитирование может показать, что два бренда связаны.'), 'sub-': ('The blog lives on a subdomain.', 'Блог находится на поддомене.'), 'super-': ('Avoid promises like “supercharge your rankings” in client documents.', 'Не используйте в документах для клиента обещания вроде «supercharge your rankings».'), 'anti-': ('We added anti-spam protection to the comment form.', 'Мы добавили защиту от спама в форму комментариев.'), 'non-': ('Growth in non-branded queries shows that new users find the site.', 'Рост небрендовых запросов показывает, что сайт находят новые пользователи.'), 'trans-': ('This query has transactional intent, so a product page fits.', 'У этого запроса коммерческое намерение, поэтому подходит страница товара.')}
 sheet_rows = ""
 for i, (pre, mean, read, note, words) in enumerate(PREFIXES, 1):
     ex1, ex2 = words[0], words[1]
     sheet_rows += (
         f'<tr><td class="strong-cell">{i}. {e(pre)}</td><td>{e(read)}</td><td>{e(mean)}</td>'
         f'<td style="font-size:14.5px; line-height:1.5;"><span class="en" style="font-size:15px !important;">{hl(ex1[0], pre)}</span> — {e(ex1[1])}<br>'
-        f'<span class="en" style="font-size:15px !important;">{hl(ex2[0], pre)}</span> — {e(ex2[1])}</td></tr>')
+        f'<span class="en" style="font-size:15px !important;">{hl(ex2[0], pre)}</span> — {e(ex2[1])}</td>'
+        f'<td>{seocell([SHEET_SEO[pre]])}</td></tr>')
 sec_sheet = section(
     "sheet", "Часть 1 · Шпаргалка: 16 приставок",
     "как читается приставка, что она значит и два примера (7 мин)",
-    table(["Приставка", "Читаем", "Значение", "Примеры"], sheet_rows)
+    table(["Приставка", "Читаем", "Значение", "Примеры слов", "Пример из SEO"], sheet_rows)
     + '<p class="note">Приставка меняет смысл слова, а корень остаётся тем же: write → rewrite. Если знаете приставку, то угадаете десятки слов, которых не учили. '
       'Приставка в таблице выделена цветом.</p>',
 )
 
 # ================================================================ Part 1b · reading hard words
-HARD = [
-  ("unusual", "ан-ЪЮ-жуал", "Ударение на «ю»; «s» читается как «ж»."),
-  ("uncomfortable", "ан-КАМ-фтэ-бл", "Читаем четыре слога: «камф-тэ-бл», среднюю часть сжимаем."),
-  ("disqualify", "дис-КВОЛ-и-фай", "«qu» = «кв»; конец «-фай»."),
-  ("overestimate", "оу-вер-ЭС-ти-мэйт", "Глагол оканчивается на «-мэйт», существительное на «-мит»."),
-  ("underestimate", "ан-дер-ЭС-ти-мэйт", "Ударение то же, что в overestimate."),
-  ("underrepresented", "ан-дер-реп-ри-ЗЭН-тид", "Ударение на «зэн»."),
-  ("precaution", "при-КО-шн", "«tion» = «шн»."),
-  ("pre-existing", "при-иг-ЗИС-тинг", "«x» читается как «гз»."),
-  ("prehistoric", "при-хис-ТОР-ик", "«h» слышна: «хис»."),
-  ("misinterpret", "мис-ин-ТЁР-прит", "Ударение на «тёр»."),
-  ("mispronounce", "мис-прэ-НАУНС", "Не «про-нонс»: «наунс», как в «now»."),
-  ("outweigh", "аут-УЭЙ", "«gh» не читается: weigh = «уэй»."),
-  ("outnumber", "аут-НАМ-бер", "«-er» в конце мягкое: «бер»."),
-  ("decentralize", "ди-СЕН-трэ-лайз", "Ударение на «сен»; конец «-лайз»."),
-  ("detoxify", "ди-ТОК-си-фай", "Ударение на «ток»."),
-  ("dehydrate", "ди-ХАЙ-дрэйт", "«h» слышна; «hy» = «хай»."),
-  ("interdependent", "ин-тер-ди-ПЭН-дэнт", "Ударение на «пэн»."),
-  ("subconscious", "саб-КОН-шэс", "«sc» + «ious» = «шэс»."),
-  ("subtropical", "саб-ТРОП-и-кл", "Ударение на «троп»."),
-  ("superimpose", "су-пер-им-ПОУЗ", "Ударение на последний слог."),
-  ("antibacterial", "эн-ти-бэк-ТИ-ри-эл", "Ударение на «ти»."),
-  ("anticlockwise", "эн-ти-КЛОК-уайз", "«w» = «у»; конец «-уайз»."),
-  ("nonrefundable", "нон-ри-ФАН-дэ-бл", "Ударение на «фан»."),
-  ("transatlantic", "транс-эт-ЛЭН-тик", "Ударение на «лэн»."),
-  ("transcribe", "тран-СКРАЙБ", "Ударение на второй слог."),
-  ("coexist", "коу-иг-ЗИСТ", "«x» читается как «гз»."),
-  ("collaborate", "кэ-ЛЭБ-э-рэйт", "Ударение на «лэб»; безударное «о» превращается в «э»."),
+HARD = [('unusual', 'ан-ЪЮ-жуал', 'Ударение на «ю»; «s» читается как «ж».', 'We noticed unusual traffic from one country.', 'Мы заметили необычный трафик из одной страны.'), ('uncomfortable', 'ан-КАМ-фтэ-бл', 'Читаем четыре слога: «камф-тэ-бл», среднюю часть сжимаем.', 'The pop-up makes the page uncomfortable to read on mobile.', 'Из-за всплывающего окна страницу неудобно читать на телефоне.'), ('disqualify', 'дис-КВОЛ-и-фай', '«qu» = «кв»; конец «-фай».', 'We disqualified these keywords because their intent does not match the page.', 'Мы исключили эти ключи, потому что их интент не подходит странице.'), ('overestimate', 'оу-вер-ЭС-ти-мэйт', 'Глагол оканчивается на «-мэйт», существительное на «-мит».', "Don't overestimate the effect of a single link.", 'Не переоценивайте эффект одной ссылки.'), ('underestimate', 'ан-дер-ЭС-ти-мэйт', 'Ударение то же, что в overestimate.', 'Clients often underestimate how long indexing takes.', 'Клиенты часто недооценивают, сколько времени занимает индексация.'), ('underrepresented', 'ан-дер-реп-ри-ЗЭН-тид', 'Ударение на «зэн».', 'This topic is underrepresented on the site.', 'Эта тема слабо представлена на сайте.'), ('precaution', 'при-КО-шн', '«tion» = «шн».', 'As a precaution, we back up the site before the migration.', 'На всякий случай мы делаем резервную копию сайта перед переездом.'), ('pre-existing', 'при-иг-ЗИС-тинг', '«x» читается как «гз».', 'We found a pre-existing issue in the sitemap.', 'Мы нашли уже существовавшую проблему в карте сайта.'), ('prerender', 'при-РЭН-дер', 'Ударение на второй слог; конец «-дер».', 'We prerender the pages for crawlers.', 'Мы заранее формируем страницы для краулеров.'), ('misinterpret', 'мис-ин-ТЁР-прит', 'Ударение на «тёр».', 'Clients can misinterpret a drop in impressions.', 'Клиенты могут неверно истолковать падение показов.'), ('mispronounce', 'мис-прэ-НАУНС', 'Не «про-нонс»: «наунс», как в «now».', 'Many people mispronounce the word “canonical”.', 'Многие неправильно произносят слово canonical.'), ('outweigh', 'аут-УЭЙ', '«gh» не читается: weigh = «уэй».', 'The benefits of the migration outweigh the risks.', 'Преимущества переезда перевешивают риски.'), ('outnumber', 'аут-НАМ-бер', '«-er» в конце мягкое: «бер».', 'If informational pages outnumber commercial ones, we check the site structure.', 'Если информационных страниц больше, чем коммерческих, мы проверяем структуру сайта.'), ('decentralize', 'ди-СЕН-трэ-лайз', 'Ударение на «сен»; конец «-лайз».', 'Decentralized content teams can create duplicate pages.', 'Децентрализованные команды контента могут создавать дубли страниц.'), ('detoxify', 'ди-ТОК-си-фай', 'Ударение на «ток».', 'We detoxify the backlink profile by removing harmful links.', 'Мы очищаем ссылочный профиль от вредных ссылок.'), ('deduplicate', 'ди-ДУ-пли-кэйт', 'Ударение на «ду» (в британском варианте «дью»); конец «-кэйт».', 'We deduplicated the product descriptions.', 'Мы убрали дубли в описаниях товаров.'), ('interdependent', 'ин-тер-ди-ПЭН-дэнт', 'Ударение на «пэн».', 'Pages in one cluster are interdependent: each links to the others.', 'Страницы одного кластера взаимозависимы: каждая ссылается на остальные.'), ('subfolder', 'саб-ФОУЛ-дер', 'Ударение на «фоул»; «o» = «оу».', 'We keep the blog in a subfolder of the main site.', 'Мы держим блог в подпапке основного сайта.'), ('subcategory', 'саб-КЭТ-э-гор-и', 'Ударение на «кэт»; конец «-гор-и».', 'Each subcategory needs its own text and title.', 'Каждой подкатегории нужны свой текст и заголовок.'), ('interlinking', 'ин-тер-ЛИН-кинг', 'Ударение на «лин».', 'Interlinking helps bots find new pages.', 'Внутренняя перелинковка помогает ботам находить новые страницы.'), ('non-indexable', 'нон-ИН-дэк-сэ-бл', 'Ударение на «ин»; «x» = «кс».', 'The crawl found several non-indexable pages in the sitemap.', 'Обход нашёл в карте сайта несколько страниц, которые нельзя индексировать.'), ('non-branded', 'нон-БРЭН-дид', 'Ударение на «брэн»; конец «-дид».', 'Growth in non-branded queries shows that new users find the site.', 'Рост небрендовых запросов показывает, что сайт находят новые пользователи.'), ('nonrefundable', 'нон-ри-ФАН-дэ-бл', 'Ударение на «фан».', 'Domain registration is usually nonrefundable.', 'Регистрация домена обычно не возвращается.'), ('transactional', 'тран-ЗЭК-шэн-л', 'Ударение на «зэк»; «tion» = «шн».', 'This query has transactional intent.', 'У этого запроса коммерческое намерение.'), ('transcribe', 'тран-СКРАЙБ', 'Ударение на второй слог.', 'We transcribe the video so that the text can be indexed.', 'Мы расшифровываем видео, чтобы текст можно было проиндексировать.'), ('coexist', 'коу-иг-ЗИСТ', '«x» читается как «гз».', 'Two versions of the page coexist: with and without a slash.', 'Две версии страницы сосуществуют: со слешем и без него.'), ('collaborate', 'кэ-ЛЭБ-э-рэйт', 'Ударение на «лэб»; безударное «о» превращается в «э».', 'We collaborate with the developer on the fix.', 'Мы работаем с разработчиком над исправлением.')
 ]
 hard_rows = "".join(
-    f'<tr><td class="strong-cell">{e(w)}</td><td>{e(p)}</td><td style="font-size:14px; line-height:1.5;">{e(t)}</td></tr>'
-    for w, p, t in HARD)
+    f'<tr><td class="strong-cell">{e(w)}</td><td>{e(p)}</td><td style="font-size:14px; line-height:1.5;">{e(t)}</td>'
+    f'<td>{seocell([(se, sr)])}</td></tr>'
+    for w, p, t, se, sr in HARD)
 sec_read = section(
     "reading", "Часть 1б · Как читать трудные слова",
     f"{len(HARD)} слов, в которых легко ошибиться: ударный слог написан большими буквами (10 мин)",
-    table(["Word", "Как читать", "На что смотреть"], hard_rows)
+    table(["Word", "Как читать", "На что смотреть", "Пример из SEO"], hard_rows)
     + '<p class="note">Запись русскими буквами приблизительная: она помогает поймать ударение и звуки, но не заменяет прослушивание. '
       'Приставки читаются так: re- «ри», un- «ан», dis- «дис», over- «оувер», under- «андер», pre- «при», mis- «мис», out- «аут», de- «ди», '
       'inter- «интер», co- «коу», sub- «саб», super- «супер», anti- «энти» (или «энтай»), non- «нон», trans- «транс».</p>',

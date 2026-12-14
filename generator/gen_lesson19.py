@@ -37,6 +37,14 @@ def table(headers, rows_html):
     return f'<div class="table-scroll"><table><thead><tr>{th}</tr></thead><tbody>{rows_html}</tbody></table></div>'
 
 
+def seocell(pairs):
+    """SEO example column: English sentence and its Russian translation under it"""
+    return "".join(
+        f'<span class="en" style="display:block; font-size:15px !important;">{e(en)}</span>'
+        f'<span class="ru-sub" style="display:block; font-size:12.5px; margin-bottom:8px;">{e(ru)}</span>'
+        for en, ru in pairs)
+
+
 # ================================================================ the 15 pairs
 # forms: [(FORM, meaning_ru, example_en, example_ru)]  — meanings and first examples are from the source
 # more: extra source examples; seo: SEO-context examples; wrong/right: typical mistake; note: extra rule
@@ -215,7 +223,7 @@ def pair_item(i, p):
     rows = [(f, "", e(en), e(f"{m}. {ru}")) for f, m, en, ru in p["forms"]]
     body += compare_card(rows)
     if p.get("more"):
-        body += '<h4 style="margin:18px 0 6px;">Ещё из мануала</h4>' + pairs_list(p["more"])
+        body += '<h4 style="margin:18px 0 6px;">Ещё примеры из жизни</h4>' + pairs_list(p["more"])
     if p.get("extra"):
         body += '<div style="margin-top:14px;">' + p["extra"]() + "</div>"
     body += '<h4 style="margin:18px 0 6px;">В SEO-разговоре</h4>' + pairs_list(p["seo"])
@@ -233,8 +241,8 @@ def pair_item(i, p):
 sec_pairs = section(
     "pairs", "Часть 2 · 15 пар: чем одно отличается от другого",
     "у каждой пары есть опора: вопрос, который вы задаёте себе перед выбором (35 мин)",
-    '<p class="idea">Читайте по порядку. В каждой карточке: опора, правило, примеры из мануала и примеры из SEO-разговора. '
-    'В конце фраза, которую надо произнести вслух. Если в карточке есть блок «Дополнительно», это общее правило английского, которого нет в исходном мануале. '
+    '<p class="idea">Читайте по порядку. В каждой карточке: опора, правило, примеры из жизни и примеры из SEO-разговора. '
+    'В конце фраза, которую надо произнести вслух. Если в карточке есть блок «Дополнительно», это уточнение к правилу. '
     'В русских переводах глаголы первого лица стоят в мужском роде: читайте их в своём.</p>'
     + accordion([pair_item(i + 1, p) for i, p in enumerate(PAIRS)], single=True, first_open=True),
 )
@@ -244,13 +252,14 @@ sec_pairs = section(
 sheet_rows = "".join(
     f'<tr><td class="strong-cell">{i}. {e(p["title"])}</td>'
     f'<td style="font-size:14px; line-height:1.5;">{e(p["anchor"])}</td>'
-    f'<td style="font-size:14px; line-height:1.5;">{e(p["remember"])}</td></tr>'
+    f'<td style="font-size:14px; line-height:1.5;">{e(p["remember"])}</td>'
+    f'<td>{seocell(p["seo"])}</td></tr>'
     for i, p in enumerate(PAIRS, 1))
 sec_sheet = section(
     "sheet", "Часть 1 · Шпаргалка: один вопрос на каждую пару",
     "15 вопросов, которые помогают выбрать форму (5 мин)",
-    table(["Пара", "Вопрос к себе", "Запомни"], sheet_rows)
-    + '<p class="note">Как пользоваться: перед тем как сказать фразу, задайте себе вопрос из средней колонки. Ответ подскажет форму. '
+    table(["Пара", "Вопрос к себе", "Запомни", "Пример из SEO"], sheet_rows)
+    + '<p class="note">Как пользоваться: перед тем как сказать фразу, задайте себе вопрос из второй колонки. Ответ подскажет форму, а в последней колонке есть пример из рабочего разговора. '
       'Прочитайте всю таблицу один раз и переходите к карточкам.</p>',
 )
 
@@ -278,13 +287,16 @@ READ = [
   ("saw / seen", "со / син", "«saw» = «со»; «seen» = «син»."),
   ("watch", "уоч", "«w» = «у»; «tch» = «ч»."),
 ]
+SEO_READ = {"I'll": ("I'll send the report today.", 'Я отправлю отчёт сегодня.'), "I've / we've": ("We've fixed the redirects.", 'Мы исправили редиректы.'), "haven't": ("We haven't checked the sitemap yet.", 'Мы ещё не проверили карту сайта.'), "hasn't": ("The page hasn't been indexed yet.", 'Страница ещё не проиндексирована.'), "didn't": ("We didn't change the URLs.", 'Мы не меняли адреса страниц.'), "couldn't": ("We couldn't find the cause of the drop.", 'Мы не смогли найти причину падения.'), 'used to': ('This page used to rank in the top five.', 'Эта страница раньше была в топ-5.'), 'usually': ('We usually report once a month.', 'Мы обычно отчитываемся раз в месяц.'), 'already': ("We've already fixed the redirects.", 'Мы уже исправили редиректы.'), 'yet': ('Is the page indexed yet?', 'Страница уже проиндексирована?'), 'still': ('The page is still not indexed.', 'Страница всё ещё не проиндексирована.'), 'listen': ('Please listen to the call recording.', 'Пожалуйста, послушайте запись звонка.'), 'heard': ('We heard about the update yesterday.', 'Мы узнали об обновлении вчера.'), 'said': ('The client said they would send access.', 'Клиент сказал, что пришлёт доступ.'), 'told': ('The developer told us the fix is ready.', 'Разработчик сообщил нам, что исправление готово.'), 'done': ('We have done the audit.', 'Мы сделали аудит.'), 'gone': ("He has gone to the client's office.", 'Он уехал в офис клиента.'), 'been': ('We have been to this conference before.', 'Мы уже бывали на этой конференции.'), 'saw / seen': ('We saw a drop on Monday. We have seen this before.', 'Мы увидели падение в понедельник. Мы уже встречали такое.'), 'watch': ("Let's watch the recording of the call.", 'Давайте посмотрим запись звонка.')}
+assert set(SEO_READ) == {w for w, _, _ in READ}
 read_rows = "".join(
-    f'<tr><td class="strong-cell">{e(w)}</td><td>{e(p)}</td><td style="font-size:14px; line-height:1.5;">{e(t)}</td></tr>'
+    f'<tr><td class="strong-cell">{e(w)}</td><td>{e(p)}</td><td style="font-size:14px; line-height:1.5;">{e(t)}</td>'
+    f'<td>{seocell([SEO_READ[w]])}</td></tr>'
     for w, p, t in READ)
 sec_read = section(
     "reading", "Часть 1б · Как читать сокращения и трудные слова",
     "то, на чём чаще всего спотыкаются, когда говорят вслух (7 мин)",
-    table(["Word", "Как читать", "На что смотреть"], read_rows)
+    table(["Word", "Как читать", "На что смотреть", "Пример из SEO"], read_rows)
     + '<p class="note">Запись русскими буквами приблизительная: она помогает поймать ударение и звуки, но не заменяет прослушивание. '
       'В разговоре «have» и «will» почти всегда сокращаем: I\'ve, we\'ve, I\'ll, we\'ll.</p>',
 )
@@ -392,6 +404,12 @@ LESSON_CSS = """<style>
 td{line-height:1.55;}
 h3{margin-bottom:10px;}
 h4{font-size:14px; letter-spacing:.02em;}
+#sheet table, #reading table{table-layout:fixed; min-width:0; width:100%;}
+#sheet th:nth-child(1){width:24%;} #sheet th:nth-child(2){width:22%;} #sheet th:nth-child(3){width:17%;} #sheet th:nth-child(4){width:37%;}
+#sheet td:first-child, #reading td:first-child{white-space:normal;}
+#reading th:nth-child(1){width:15%;} #reading th:nth-child(2){width:17%;} #reading th:nth-child(3){width:28%;} #reading th:nth-child(4){width:40%;}
+#sheet td, #reading td{overflow-wrap:anywhere;}
+@media (max-width:860px){#sheet table, #reading table{min-width:760px;}}
 </style>"""
 
 body = LESSON_CSS + "\n" + "\n".join([sec_sheet, sec_read, sec_pairs, sec_drill, sec_qa, sec_check])
