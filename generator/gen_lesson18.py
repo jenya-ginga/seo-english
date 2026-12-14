@@ -1008,7 +1008,7 @@ html = page(
               ("#client-questions", "Вопросы клиента"), ("#checklist", "Задание")],
     body=body,
     prev_href="/lessons/17/", prev_label="← Урок 17: Разбор отчёта",
-    next_href="/", next_label="Все уроки →",
+    next_href="/lessons/19/", next_label="Урок 19: Смысловые различия →",
 )
 out = os.path.join(REPO, "lessons", "18", "index.html")
 os.makedirs(os.path.dirname(out), exist_ok=True)

@@ -75,6 +75,12 @@ OVERRIDES["robots.txt"] = "ˈroʊbɑːts dɑːt ˌtiː ɛks ˈtiː"
 OVERRIDES["referrer"] = "rɪˈfɜːrər"
 OVERRIDES["10"] = "tɛn"; OVERRIDES["100"] = "wʌn ˈhʌndrəd"; OVERRIDES["30"] = "ˈθɜːrti"; OVERRIDES["20"] = "ˈtwɛnti"
 OVERRIDES["aggregator"] = "ˈæɡrɪɡeɪtər"
+OVERRIDES.update({
+    "deduplicate": "diːˈduːplɪkeɪt", "deindex": "diːˈɪndɛks", "interlinking": "ˌɪntərˈlɪŋkɪŋ",
+    "misconfiguration": "ˌmɪskənˌfɪɡjəˈreɪʃən", "indexable": "ˈɪndɛksəbəl", "outrank": "ˌaʊtˈræŋk",
+    "prerender": "priːˈrɛndər", "recrawl": "riːˈkrɔːl", "reindex": "riːˈɪndɛks",
+    "subcategory": "ˈsʌbˌkætəɡɔːri", "subfolder": "ˈsʌbˌfoʊldər",
+})
 
 
 def spell(word):
